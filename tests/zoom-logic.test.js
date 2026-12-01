@@ -2,7 +2,17 @@
 // Run: node --test tests/zoom-logic.test.js  (or: node tests/zoom-logic.test.js)
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { ZOOM_LEVELS, steppedZoom, nearestLevelIndex, THRESHOLD_PX, COOLDOWN_MS } from "../shared.js";
+
+test("manifest must NOT declare the tabs permission (Store rejection, Purple Potassium)", () => {
+  // chrome.tabs.getZoom/setZoom need no permission; the "tabs" permission
+  // only unlocks reading tab url/title/favIconUrl, which we never do.
+  // v1.0.0 declared it and the Chrome Web Store rejected the submission.
+  const manifest = JSON.parse(readFileSync(new URL("../manifest.json", import.meta.url)));
+  assert.ok(!manifest.permissions.includes("tabs"), "tabs permission must not be declared");
+  assert.deepEqual(manifest.permissions, ["storage"]);
+});
 
 test("zoom levels are Chrome's own Cmd+ levels", () => {
   assert.deepEqual(

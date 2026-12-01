@@ -98,8 +98,12 @@ Chrome Web Store is free; no rights to the source code are granted.
 
 To ship on the Chrome Web Store: zip the runtime files (everything except
 `tests/` and `package.json`), upload at the Chrome Web Store Developer
-Dashboard under the name **"Chrome zoom for MacOS"**. The `tabs` +
-`storage` + `<all_urls>` host permissions need a short justification there:
-host access is required to listen for scroll events on pages; zoom itself
-uses only the tabs zoom API, and nothing is collected or sent anywhere —
-the extension has no network code at all.
+Dashboard under the name **"Chrome zoom for MacOS"**. The `storage`
+permission and the `<all_urls>` host permission need a short justification
+there: host access is required to listen for scroll events on pages. Zoom
+itself uses the `chrome.tabs` zoom API (getZoom/setZoom), which Chrome
+does not gate behind any permission — do NOT declare a `tabs` permission:
+v1.0.0 did, and the Store rejected it ("Purple Potassium": requesting but
+not using `tabs`, since that permission only unlocks reading tab
+url/title/favIconUrl, which this extension never does). Nothing is
+collected or sent anywhere — the extension has no network code at all.

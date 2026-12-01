@@ -41,9 +41,8 @@
   "name": "Chrome zoom for MacOS",
   "options_page": "options.html",
   "permissions": [
-    "tabs",
     "storage"
   ],
   "short_name": "Zoom for MacOS",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

@@ -9,7 +9,11 @@ Short version: **this extension collects nothing.**
   on/off toggle), kept in Chrome's `chrome.storage.sync` so they follow
   your Chrome profile. They never leave your browser except through
   Chrome's own sync, under your Google account.
-- Zoom is applied with Chrome's built-in `chrome.tabs` zoom API. Page
+- Zoom is applied with Chrome's built-in `chrome.tabs` zoom API
+  (getZoom/setZoom), which Chrome does not gate behind any permission —
+  this extension deliberately does not request the `tabs` permission,
+  because that permission only unlocks reading a tab's URL/title, which
+  this extension never does. Page
   content is never read, copied, or transmitted; the content script only
   listens for wheel events to detect the hotkey + scroll gesture.
 
@@ -17,6 +21,5 @@ Permissions, and why each exists:
 
 | Permission | Why |
 |---|---|
-| `tabs` | Required to read and set the current tab's zoom level via Chrome's zoom API. |
 | `storage` | Saves your hotkey choice and enable/disable toggle. |
 | Host access (`<all_urls>`) | The scroll listener has to run on the pages you visit to detect hotkey + scroll. It reads nothing else from the page. |
